@@ -1,0 +1,568 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Root personal LifeOS workspace configuration owned by a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "theme": {
+          "type": "object",
+          "description": "Workspace theme palette, typography, and layout preferences."
+        },
+        "activeNoteId": {
+          "type": "string",
+          "description": "Currently selected note ID.",
+          "maxLength": 128
+        },
+        "monthlyBudgetLimit": {
+          "type": "number",
+          "description": "Monthly budget spending ceiling."
+        },
+        "focusSessionsCompleted": {
+          "type": "number",
+          "description": "Count of completed Pomodoro focus sessions."
+        },
+        "countdown": {
+          "type": "object",
+          "description": "Personal milestone countdown target."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the workspace was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest workspace update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "theme",
+        "activeNoteId",
+        "monthlyBudgetLimit",
+        "focusSessionsCompleted",
+        "countdown",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A personal priority task owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["High", "Medium", "Low"]
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "priority",
+        "dueDate",
+        "completed",
+        "createdAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A personal notebook document with inline checklist items.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "folder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "updatedAtIso": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Bounded list of checklist items (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "folder",
+        "updatedAtIso",
+        "content",
+        "checklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WidgetConfig": {
+      "title": "WidgetConfig",
+      "description": "Dashboard widget placement, span, visibility, and order.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "tasks",
+            "habits",
+            "focus",
+            "notes",
+            "schedule",
+            "budget",
+            "reading",
+            "mood",
+            "clock",
+            "quote",
+            "goals",
+            "weather"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "span": {
+          "type": "number",
+          "enum": [1, 2]
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "title",
+        "span",
+        "visible",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A tracked daily or weekly routine with completed ISO date stamps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "cadence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetDaysPerWeek": {
+          "type": "number"
+        },
+        "completedDates": {
+          "type": "array",
+          "description": "Bounded list of YYYY-MM-DD completion dates (max 400)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "cadence",
+        "targetDaysPerWeek",
+        "completedDates",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Goal": {
+      "title": "Goal",
+      "description": "A personal goal with a bounded list of milestones.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "targetDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "milestones": {
+          "type": "array",
+          "description": "Bounded list of goal milestones (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "targetDate",
+        "milestones",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduleBlock": {
+      "title": "ScheduleBlock",
+      "description": "A time block in the daily schedule.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "startTime",
+        "endTime",
+        "title",
+        "area",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetTransaction": {
+      "title": "BudgetTransaction",
+      "description": "A personal income or expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "category",
+        "amount",
+        "type",
+        "date",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReadingItem": {
+      "title": "ReadingItem",
+      "description": "A book, course, or essay tracked on the reading shelf.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["Book", "Course", "Essay"]
+        },
+        "currentUnit": {
+          "type": "number"
+        },
+        "totalUnits": {
+          "type": "number"
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "author",
+        "kind",
+        "currentUnit",
+        "totalUnits",
+        "unitLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "A daily mood check-in record keyed by ISO date.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["Calm", "Energized", "Focused", "Reflective", "Tired"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "mood",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Root workspace settings, theme preferences, countdown, and focus counter for an authenticated user."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User-owned tasks persisted across sessions and devices."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/Note" },
+      "description": "User-owned notebook pages and inline checklists."
+    },
+    "/users/{userId}/widgets/{widgetId}": {
+      "schema": { "$ref": "#/entities/WidgetConfig" },
+      "description": "User-owned dashboard widget layout, visibility, span, and ordering."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User-owned habits and completed date history."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "User-owned goals and milestones."
+    },
+    "/users/{userId}/schedule/{blockId}": {
+      "schema": { "$ref": "#/entities/ScheduleBlock" },
+      "description": "User-owned daily time blocks."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/BudgetTransaction" },
+      "description": "User-owned budget income and expense entries."
+    },
+    "/users/{userId}/readingList/{itemId}": {
+      "schema": { "$ref": "#/entities/ReadingItem" },
+      "description": "User-owned reading and learning shelf entries."
+    },
+    "/users/{userId}/moodLogs/{dateId}": {
+      "schema": { "$ref": "#/entities/MoodLog" },
+      "description": "User-owned daily mood check-in entries."
+    }
+  }
+}
